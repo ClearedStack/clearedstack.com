@@ -382,7 +382,8 @@ export const tools: Tool[] = [
     name: "NAICS-to-PSC Crosswalk",
     summary: "Go from an industry code to the product and service codes buyers search on.",
     category: "market",
-    status: "planned",
+    status: "building",
+    repo: "https://github.com/ClearedStack/naics-psc-crosswalk",
     detail:
       "Enter a NAICS code and see the product and service codes that have been used with it, or go the other way. There is no official one-to-one mapping between the two systems, so the result is a starting point for searching past awards, not an answer.",
     inputs: ["A NAICS code, or a product and service code"],
