@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>NAICS-to-PSC Crosswalk · ClearedStack</title>
+  <meta name="description" content="Go from an industry code to the product and service codes buyers use, or the other way. Runs in your browser; nothing you type leaves it.">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#results">Skip to results</a>
+  <header>
+    <p class="eyebrow">ClearedStack · Market research &amp; small business</p>
+    <h1>NAICS-to-PSC Crosswalk</h1>
+    <p class="lede">Enter a NAICS industry code to see the product and service codes (PSCs) agencies have used with it on contracts, or go the other way. There is no official mapping between the two systems: this shows where the money went, as a starting point for searching past awards. It is not advice on which code to use.</p>
+  </header>
+
+  <main>
+    <form id="form" autocomplete="off">
+      <fieldset class="modes">
+        <legend>Look up</legend>
+        <label><input type="radio" name="mode" value="naics_to_psc" checked> NAICS to PSC</label>
+        <label><input type="radio" name="mode" value="psc_to_naics"> PSC to NAICS</label>
+        <label><input type="radio" name="mode" value="keyword"> Keyword</label>
+      </fieldset>
+      <div class="row">
+        <label class="grow">
+          <span id="query-label">NAICS code (2 to 6 digits)</span>
+          <input id="query" name="query" inputmode="numeric" placeholder="541511" required spellcheck="false">
+        </label>
+        <label>
+          <span>PSC type</span>
+          <select id="filter" name="filter">
+            <option value="all">All</option>
+            <option value="services">Services</option>
+            <option value="rd">Research and development</option>
+            <option value="products">Products</option>
+          </select>
+        </label>
+        <button type="submit">Look up</button>
+      </div>
+      <p id="error" class="error" role="alert" hidden></p>
+    </form>
+
+    <section id="results" aria-live="polite"></section>
+
+    <section id="size" hidden>
+      <h2>Size check</h2>
+      <p id="size-help"></p>
+      <form id="size-form" class="row" autocomplete="off">
+        <label class="grow"><span id="size-label"></span><input id="size-value" inputmode="decimal" required></label>
+        <button type="submit">Check</button>
+      </form>
+      <p id="size-result" role="status"></p>
+      <p class="note">Count your affiliates (13 CFR 121.103). The NAICS code named in the solicitation decides which standard applies, as of the date of your offer. This is a first check, not a size determination: SBA makes those.</p>
+    </section>
+
+    <section id="export" hidden>
+      <h2>Save these results</h2>
+      <p>The file is made in your browser.</p>
+      <div class="row">
+        <button type="button" data-format="csv">CSV</button>
+        <button type="button" data-format="txt">Text</button>
+        <button type="button" data-format="json">JSON</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <h2>How the tiers are worked out</h2>
+    <p>For the code you enter, each paired code's share is its part of the contract dollars obligated with both codes, divided by all the dollars for your code. <strong>Primary</strong> codes are the largest pairs that together make up the first half of the dollars. <strong>Secondary</strong> codes take it to 80 percent. <strong>Related</strong> is the rest, including pairs that appear only on open notices. Equal shares always get the same tier. Pairs under 0.1 percent of both codes' dollars are left out. <strong>Notices</strong> counts open SAM.gov notices that carry both codes, as of the date in the sources below.</p>
+    <h2>Sources</h2>
+    <ul id="sources"></ul>
+    <p class="note">Award records name one NAICS and one PSC each, chosen by the contracting office, and some are miscoded. Awards coded with NAICS editions before 2022 are not counted. Retired PSC codes that agencies still used in the period are kept and marked as retired. Free and open source under the MIT License. No accounts, cookies or tracking.</p>
+  </footer>
+</body>
+</html>
