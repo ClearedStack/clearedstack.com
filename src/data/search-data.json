@@ -189,8 +189,8 @@
     "summary": "Go from an industry code to the product and service codes buyers search on.",
     "url": "/tools/naics-psc-crosswalk/",
     "badge": "CLIN 0004",
-    "status": "planned",
-    "content": "NAICS-to-PSC Crosswalk Go from an industry code to the product and service codes buyers search on. Enter a NAICS code and see the product and service codes that have been used with it, or go the other way. There is no official one-to-one mapping between the two systems, so the result is a starting point for searching past awards, not an answer. A NAICS code, or a product and service code The related codes, with their descriptions The edition and date of each code table used U.S. Census Bureau, North American Industry Classification System The Product and Service Code Manual Past contract awards CLIN 0004 Market research & small business planned Find the right codes, the right set-asides and the status you already qualify for."
+    "status": "building",
+    "content": "NAICS-to-PSC Crosswalk Go from an industry code to the product and service codes buyers search on. Enter a NAICS code and see the product and service codes that have been used with it, or go the other way. There is no official one-to-one mapping between the two systems, so the result is a starting point for searching past awards, not an answer. A NAICS code, or a product and service code The related codes, with their descriptions The edition and date of each code table used U.S. Census Bureau, North American Industry Classification System The Product and Service Code Manual Past contract awards CLIN 0004 Market research & small business building Find the right codes, the right set-asides and the status you already qualify for."
   },
   {
     "id": "tool-ndc-eligibility-checker",
