@@ -5,6 +5,10 @@
  * the website is built from. To list a tool, add an entry to `tools` below;
  * when it ships, set `status` to "live" and fill in `url` and `repo`.
  *
+ * A tool runs on this site from public/apps/<slug>/: copy the tool's static files
+ * there from its repository (note the commit next to `url`) and set
+ * `url: "/apps/<slug>/"`. They are served as they are, with no build step.
+ *
  * Each entry also gets its own page at /tools/<slug>/. The fields from
  * `detail` down are what that page shows; all of them are optional.
  *
@@ -382,7 +386,9 @@ export const tools: Tool[] = [
     name: "NAICS-to-PSC Crosswalk",
     summary: "Go from an industry code to the product and service codes buyers search on.",
     category: "market",
-    status: "building",
+    status: "live",
+    // Runs from public/apps/naics-psc-crosswalk/, copied from the repository at commit 9735df3.
+    url: "/apps/naics-psc-crosswalk/",
     repo: "https://github.com/ClearedStack/naics-psc-crosswalk",
     detail:
       "Enter a NAICS code and see the product and service codes that have been used with it, or go the other way. There is no official one-to-one mapping between the two systems, so the result is a starting point for searching past awards, not an answer.",
